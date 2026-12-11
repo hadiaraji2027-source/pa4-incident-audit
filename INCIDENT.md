@@ -49,3 +49,13 @@ Cause: Pytest was installed inside .venv, but the test command was not using it.
 Fix: I updated the test command in Jenkinsfile to use Python from .venv.
 
 Prevent: Use the same environment to install packages and run tests.
+
+## Fault 6: Missing log file
+
+Symptom: When I checked the Dockerfile, I noticed the log file was not being copied.
+
+Cause: The Dockerfile only copied the Python files.
+
+Fix: I added a COPY line for data/links.log.
+
+Prevent: Check that the Docker image contains all the files the program needs.

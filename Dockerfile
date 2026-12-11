@@ -4,5 +4,6 @@ LABEL org.bytown.seed=$SEED
 LABEL org.bytown.course=NET2008
 WORKDIR /app
 COPY linkwatch.py server.py ./
+COPY data/links.log ./data/links.log
 EXPOSE 8819
 CMD ["python", "server.py"]
