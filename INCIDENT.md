@@ -83,3 +83,5 @@ Prevent: Double-check the template filename before running Ansible.
 ## Optional
 
 R1: I noticed that the HTTP service was using a different host name. I changed it to bytown-web-19 to match the host in the configuration.
+
+R2: Line 20 had single quotes, which made the JSON invalid. I replaced them with double quotes and checked that all the lines were valid.
