@@ -59,3 +59,13 @@ Cause: The Dockerfile only copied the Python files.
 Fix: I added a COPY line for data/links.log.
 
 Prevent: Check that the Docker image contains all the files the program needs.
+
+## Fault 7: Wrong build folder
+
+Symptom: The Compose file was pointing to an app folder that does not exist.
+
+Cause: The Dockerfile is in the main project folder, not in a separate app folder.
+
+Fix: I changed the build context from ./app to . in compose.yaml.
+
+Prevent: Check the location of the Dockerfile before setting the build path.
