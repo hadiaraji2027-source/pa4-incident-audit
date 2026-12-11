@@ -9,3 +9,13 @@ Cause: The device field was reading the same column as the state field.
 Fix: I changed parts[2] to parts[1] for the device field in linkwatch.py.
 
 Prevent: Test the device names returned by the parser whenever the log format changes.
+
+## Fault 2: Incorrect management port
+
+Symptom: Device 3 returned port 10903 instead of 9193.
+
+Cause: The seed was multiplied by 100 instead of 10.
+
+Fix: I corrected the calculation inside mgmt_port in linkwatch.py.
+
+Prevent: Run the port calculation tests after changing the formula.
