@@ -19,3 +19,13 @@ Cause: The seed was multiplied by 100 instead of 10.
 Fix: I corrected the calculation inside mgmt_port in linkwatch.py.
 
 Prevent: Run the port calculation tests after changing the formula.
+
+## Fault 3: Wrong HTTP response
+
+Symptom: An unknown URL returned HTTP 200 instead of 404.
+
+Cause: The server was returning a successful status even when the requested page did not exist.
+
+Fix: I changed the fallback response in server.py from 200 to 404.
+
+Prevent: Keep a test for invalid URLs to make sure they return the correct error.
