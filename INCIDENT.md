@@ -39,3 +39,13 @@ Cause: The image was built with the seed tag, but the run command was looking fo
 Fix: I changed the run command in ci.yml to use the same tag as the build command.
 
 Prevent: Check that both commands use the same image tag.
+
+## Fault 5: Wrong Python environment
+
+Symptom: I noticed Jenkins was running pytest outside the virtual environment.
+
+Cause: Pytest was installed inside .venv, but the test command was not using it.
+
+Fix: I updated the test command in Jenkinsfile to use Python from .venv.
+
+Prevent: Use the same environment to install packages and run tests.
