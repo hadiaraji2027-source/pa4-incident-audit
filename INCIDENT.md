@@ -29,3 +29,13 @@ Cause: The server was returning a successful status even when the requested page
 Fix: I changed the fallback response in server.py from 200 to 404.
 
 Prevent: Keep a test for invalid URLs to make sure they return the correct error.
+
+## Fault 4: Different Docker image tags
+
+Symptom: I noticed that the build and run commands were using different image tags.
+
+Cause: The image was built with the seed tag, but the run command was looking for latest.
+
+Fix: I changed the run command in ci.yml to use the same tag as the build command.
+
+Prevent: Check that both commands use the same image tag.
