@@ -79,3 +79,7 @@ Cause: The name in the playbook did not match the actual file.
 Fix: I replaced bytown.env.j2 with linkwatch.env.j2 in ansible/site.yml.
 
 Prevent: Double-check the template filename before running Ansible.
+
+## Optional
+
+R1: I noticed that the HTTP service was using a different host name. I changed it to bytown-web-19 to match the host in the configuration.
