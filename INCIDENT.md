@@ -69,3 +69,13 @@ Cause: The Dockerfile is in the main project folder, not in a separate app folde
 Fix: I changed the build context from ./app to . in compose.yaml.
 
 Prevent: Check the location of the Dockerfile before setting the build path.
+
+## Fault 8: Wrong template filename
+
+Symptom: The playbook was looking for a template that was not in the templates folder.
+
+Cause: The name in the playbook did not match the actual file.
+
+Fix: I replaced bytown.env.j2 with linkwatch.env.j2 in ansible/site.yml.
+
+Prevent: Double-check the template filename before running Ansible.
